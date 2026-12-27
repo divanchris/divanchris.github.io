@@ -241,14 +241,14 @@ function boomSound(){
   }catch(e){}
 }
 function startSound(){
-  if(soundStarted)return; soundStarted=true;
+  if(soundStarted)return;
   boomSound();
   const a=document.getElementById('welcomeAudio');
-  setTimeout(()=>{a.currentTime=0;a.play().catch(()=>{});},700);
+  setTimeout(()=>{a.currentTime=0;a.play().then(()=>{soundStarted=true;}).catch(()=>{});},700);
 }
 window.addEventListener('load',()=>{setTimeout(startSound,600);});
-document.addEventListener('click',startSound,{once:true});
-document.addEventListener('touchstart',startSound,{once:true});
+document.addEventListener('click',startSound);
+document.addEventListener('touchstart',startSound);
 
 // gold fireworks
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
