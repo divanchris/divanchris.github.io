@@ -213,7 +213,44 @@ const MEMBERS=[
  audio.addEventListener('ended',()=>{btn.innerHTML='&#9654; Welcome Voice';});
  btn.addEventListener('click',()=>{ if(audio.paused){play();}else{audio.pause();btn.innerHTML='&#9654; Welcome Voice';} });
  setTimeout(()=>{audio.play().then(()=>{btn.innerHTML='&#10074;&#10074; Playing...';}).catch(()=>{});},900);
- // gold fireworks
+ 
+// fireworks sound + welcome voice together
+let soundStarted=false;
+function boomSound(){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<6;i++){
+      const t=ctx.currentTime+i*0.55+Math.random()*0.25;
+      const buf=ctx.createBuffer(1,ctx.sampleRate*0.5,ctx.sampleRate);
+      const d=buf.getChannelData(0);
+      for(let j=0;j<d.length;j++){d[j]=(Math.random()*2-1)*Math.pow(1-j/d.length,2);}
+      const src=ctx.createBufferSource();src.buffer=buf;
+      const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
+      const g=ctx.createGain();g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.01,t+0.5);
+      src.connect(f);f.connect(g);g.connect(ctx.destination);src.start(t);
+      // crackle
+      const t2=t+0.18;
+      const buf2=ctx.createBuffer(1,ctx.sampleRate*0.35,ctx.sampleRate);
+      const d2=buf2.getChannelData(0);
+      for(let j=0;j<d2.length;j++){d2[j]=(Math.random()>0.93?(Math.random()*2-1):0)*(1-j/d2.length);}
+      const src2=ctx.createBufferSource();src2.buffer=buf2;
+      const f2=ctx.createBiquadFilter();f2.type='highpass';f2.frequency.value=2500;
+      const g2=ctx.createGain();g2.gain.value=0.35;
+      src2.connect(f2);f2.connect(g2);g2.connect(ctx.destination);src2.start(t2);
+    }
+  }catch(e){}
+}
+function startSound(){
+  if(soundStarted)return; soundStarted=true;
+  boomSound();
+  const a=document.getElementById('welcomeAudio');
+  setTimeout(()=>{a.currentTime=0;a.play().catch(()=>{});},700);
+}
+window.addEventListener('load',()=>{setTimeout(startSound,600);});
+document.addEventListener('click',startSound,{once:true});
+document.addEventListener('touchstart',startSound,{once:true});
+
+// gold fireworks
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const cv=document.getElementById('fw'),card=document.querySelector('.card'),ctx=cv.getContext('2d');
  function size(){cv.width=card.offsetWidth;cv.height=card.offsetHeight;}
