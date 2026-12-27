@@ -291,7 +291,7 @@ window.addEventListener('scroll',startSound,{passive:true});
     setTimeout(()=>s.remove(),5500);
   }
   for(let i=0;i<40;i++)setTimeout(drop,i*120);
-  setInterval(drop,140);
+  setInterval(drop,90); setInterval(()=>{for(let i=0;i<15;i++)setTimeout(drop,i*80);},3000);
 })();
 
 // gold fireworks
