@@ -297,12 +297,14 @@ window.addEventListener('scroll',startSound,{passive:true});
 })();
 
 
-// tap again to pause, tap again to play
+
+// clean tap toggle: tap play, tap pause, tap play
+let tapPlaying=false;
 document.addEventListener('click',function(){
   const a=document.getElementById('welcomeAudio');
-  if(soundStarted && !a.paused){a.pause();}
-  else if(soundStarted && a.paused){a.play().catch(()=>{});}
-},true);
+  if(!tapPlaying){a.play().then(()=>{tapPlaying=true;soundStarted=true;}).catch(()=>{});}
+  else{a.pause();tapPlaying=false;}
+});
 
 // gold fireworks
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
