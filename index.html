@@ -296,6 +296,14 @@ window.addEventListener('scroll',startSound,{passive:true});
   setInterval(sparkle,220);
 })();
 
+
+// tap again to pause, tap again to play
+document.addEventListener('click',function(){
+  const a=document.getElementById('welcomeAudio');
+  if(soundStarted && !a.paused){a.pause();}
+  else if(soundStarted && a.paused){a.play().catch(()=>{});}
+},true);
+
 // gold fireworks
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const cv=document.getElementById('fw'),card=document.querySelector('.card'),ctx=cv.getContext('2d');
