@@ -294,6 +294,25 @@ window.addEventListener('scroll',startSound,{passive:true});
   setInterval(drop,90); setInterval(()=>{for(let i=0;i<15;i++)setTimeout(drop,i*80);},3000);
 })();
 
+
+// golden sparkles + seal shine
+(function(){
+  const st=document.createElement('style');
+  st.textContent='@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}'+
+  '@keyframes sealShine{0%{filter:brightness(1) drop-shadow(0 0 6px #d4af37)}50%{filter:brightness(1.35) drop-shadow(0 0 22px #f6d365)}100%{filter:brightness(1) drop-shadow(0 0 6px #d4af37)}}'+
+  '.seal,.verified-seal,.badge{animation:sealShine 2.2s ease-in-out infinite}';
+  document.head.appendChild(st);
+  function sparkle(){
+    const s=document.createElement('div');
+    s.textContent='✦';
+    s.style.cssText='position:fixed;left:'+(Math.random()*100)+'vw;top:'+(Math.random()*100)+'vh;color:#f6d365;font-size:'+(10+Math.random()*18)+'px;z-index:9998;pointer-events:none;text-shadow:0 0 10px #d4af37;animation:twinkle '+(1.2+Math.random()*1.4)+'s ease-in-out forwards;';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2800);
+  }
+  for(let i=0;i<25;i++)setTimeout(sparkle,i*150);
+  setInterval(sparkle,220);
+})();
+
 // gold fireworks
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const cv=document.getElementById('fw'),card=document.querySelector('.card'),ctx=cv.getContext('2d');
